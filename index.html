@@ -1,0 +1,36 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123b2a"><link rel="manifest" href="manifest.webmanifest"><title>CG GK Atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ed;color:#183126;font-family:system-ui,'Noto Sans Devanagari',sans-serif}header{background:#123b2a;color:white;padding:20px}h1{margin:0}main{max-width:1000px;margin:auto;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{background:white;border:1px solid #dce5dc;border-radius:16px;padding:15px}input{width:100%;padding:13px;border:1px solid #bacbbc;border-radius:10px;font:inherit}.chips,.districts{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.chips button,.districts button{border:1px solid #cbdccd;background:#edf4ed;color:#19452e;border-radius:20px;padding:8px 10px;font:inherit;font-size:13px}.chips button.on{background:#123b2a;color:white}#map{background:#edf4ed;border-radius:12px;padding:10px}svg{width:100%;height:auto}.d{fill:#cfe3d1;stroke:#3c7650;stroke-width:2;cursor:pointer}.d:hover{fill:#86bd91}.lbl{font-size:11px;fill:#173d29;pointer-events:none}.entry{padding:12px;border:1px solid #dce5dc;border-radius:12px;margin:8px 0}.entry small{display:block;color:#66756b}.note{background:#fff4d9;border:1px solid #ead99f;border-radius:12px;padding:12px;font-size:13px;margin-top:12px}@media(max-width:760px){main{grid-template-columns:1fr}}
+</style></head><body><header><h1>🗺️ CG GK Atlas</h1><div>छत्तीसगढ़ भूगोल • खोजें और याद करें</div></header><main>
+<section class="card"><h3>विषय खोजें</h3><input id="q" placeholder="जलप्रपात, महानदी, वन्यजीव..."><div class="chips" id="topics"></div><h3>छत्तीसगढ़ का सांकेतिक मानचित्र</h3><div id="map"><svg viewBox="0 0 440 520" aria-label="सांकेतिक छत्तीसगढ़ मानचित्र"><path d="M150 15 255 20 330 65 390 125 370 195 410 250 365 320 345 390 280 490 210 475 150 430 95 370 75 300 35 240 70 170 65 100Z" fill="#e3eee2" stroke="#315f40" stroke-width="5"/><g id="districtShapes"></g></svg></div><p style="font-size:12px;color:#68776c">यह शुरुआती सांकेतिक मानचित्र है, आधिकारिक GIS जिला-सीमाएँ नहीं।</p><h3>जिले चुनें</h3><div class="districts" id="districts"></div></section>
+<section class="card"><h3 id="heading">सभी विषय</h3><div id="results"></div><div id="detail" class="entry">विषय चुनें या खोजें। किसी परिणाम पर दबाकर संक्षिप्त जानकारी देखें।</div><div class="note"><b>महत्वपूर्ण:</b> यह प्रारंभिक प्रोटोटाइप है। सभी विषयों और स्थानों का प्रमाणित डेटाबेस अभी पूरा नहीं है। अप्रमाणित स्थानों को जानबूझकर शामिल नहीं किया गया है।</div></section>
+</main><script>
+const ds=["बालोद","बलौदाबाजार-भाटापारा","बलरामपुर-रामानुजगंज","बस्तर","बेमेतरा","बीजापुर","बिलासपुर","दंतेवाड़ा","धमतरी","दुर्ग","गरियाबंद","गौरेला-पेण्ड्रा-मरवाही","जांजगीर-चांपा","जशपुर","कबीरधाम","कांकेर","खैरागढ़-छुईखदान-गंडई","कोंडागांव","कोरबा","कोरिया","महासमुंद","मनेन्द्रगढ़-चिरमिरी-भरतपुर","मोहला-मानपुर-अंबागढ़ चौकी","मुंगेली","नारायणपुर","रायगढ़","रायपुर","राजनांदगांव","सक्ती","सारंगढ़-बिलाईगढ़","सुकमा","सूरजपुर","सरगुजा"];
+const ts=["जलप्रपात","पर्वत एवं पहाड़ियाँ","नदियाँ","अपवाह तंत्र","सहायक नदियाँ","जंगल एवं वन","वन्यजीव अभयारण्य","राष्ट्रीय उद्यान","मिट्टी के प्रकार","बाँध एवं नदी परियोजनाएँ","जलवायु"];
+const data=[
+["चित्रकोट जलप्रपात","जलप्रपात","बस्तर","इंद्रावती नदी पर स्थित प्रसिद्ध जलप्रपात।"],
+["तीरथगढ़ जलप्रपात","जलप्रपात","बस्तर","कांगेर घाटी क्षेत्र का प्रसिद्ध जलप्रपात।"],
+["महानदी","नदियाँ","धमतरी क्षेत्र","छत्तीसगढ़ की प्रमुख नदी; उद्गम सिहावा क्षेत्र।"],
+["इंद्रावती","नदियाँ","बस्तर क्षेत्र","गोदावरी नदी तंत्र की प्रमुख नदी।"],
+["शिवनाथ","नदियाँ","मध्य छत्तीसगढ़","महानदी की प्रमुख सहायक नदी।"],
+["हसदेव","सहायक नदियाँ","कोरबा क्षेत्र","महानदी नदी तंत्र की प्रमुख सहायक नदी।"],
+["बारनवापारा","वन्यजीव अभयारण्य","बलौदाबाजार-भाटापारा","प्रसिद्ध वन्यजीव अभयारण्य।"],
+["उदंती-सीतानदी","वन्यजीव अभयारण्य","गरियाबंद / धमतरी","टाइगर रिजर्व क्षेत्र।"],
+["कांगेर घाटी","राष्ट्रीय उद्यान","बस्तर","बस्तर क्षेत्र का राष्ट्रीय उद्यान।"],
+["इंद्रावती राष्ट्रीय उद्यान","राष्ट्रीय उद्यान","बीजापुर","बस्तर क्षेत्र में स्थित राष्ट्रीय उद्यान।"],
+["गुरु घासीदास राष्ट्रीय उद्यान","राष्ट्रीय उद्यान","उत्तर छत्तीसगढ़","उत्तर छत्तीसगढ़ में स्थित।"]
+];
+let topic="",district="";
+const $=s=>document.querySelector(s);
+function render(){ $("#topics").innerHTML=ts.map(t=>`<button class="${topic===t?'on':''}" data-t="${t}">${t}</button>`).join("");document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{topic=b.dataset.t;district="";render()});
+$("#districts").innerHTML=ds.map(d=>`<button data-d="${d}">${d}</button>`).join("");document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{district=b.dataset.d;show()});
+show()}
+function show(){let q=$("#q").value.trim().toLowerCase();let a=data.filter(x=>(!topic||x[1]===topic)&&(!district||x[2].includes(district))&&(!q||x.join(" ").toLowerCase().includes(q)));$("#heading").textContent=(district||topic||"सभी विषय")+" • "+a.length+" परिणाम";$("#results").innerHTML=a.length?a.map(x=>`<div class="entry" data-name="${x[0]}"><b>${x[0]}</b><small>${x[1]} • ${x[2]}</small></div>`).join(""):"<p>इस खोज के लिए सत्यापित प्रविष्टि अभी उपलब्ध नहीं है।";document.querySelectorAll("[data-name]").forEach(e=>e.onclick=()=>{let x=data.find(v=>v[0]===e.dataset.name);$("#detail").innerHTML=`<b>${x[0]}</b><small>${x[1]} • ${x[2]}</small><p>${x[3]}</p>`})}
+$("#q").addEventListener("input",show);
+const labels=["सरगुजा","जशपुर","कोरिया","कोरबा","रायगढ़","बिलासपुर","कांकेर","रायपुर","गरियाबंद","बस्तर","सुकमा"];
+const xy=[[160,65],[270,90],[125,145],[220,175],[330,195],[270,245],[105,285],[220,300],[320,345],[200,395],[270,455]];
+$("#districtShapes").innerHTML=xy.map((p,i)=>`<g><rect class="d" x="${p[0]-34}" y="${p[1]-18}" width="68" height="36" rx="7" data-l="${labels[i]}"/><text class="lbl" x="${p[0]}" y="${p[1]+4}" text-anchor="middle">${labels[i]}</text></g>`).join("");
+document.querySelectorAll("[data-l]").forEach(e=>e.onclick=()=>{$("#q").value=e.dataset.l;topic="";district="";render()});
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>
